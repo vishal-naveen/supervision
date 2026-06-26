@@ -1195,20 +1195,22 @@ def test_from_google_gemini_2_5(
 @pytest.mark.parametrize(
     ("exception", "result", "resolution_wh", "classes", "expected_detections"),
     [
-        (
-            pytest.raises(ValueError, match=r"xyxy must be a 2D np\.ndarray"),
+        pytest.param(
+            does_not_raise(),
             "",
             (100, 100),
             None,
-            None,
-        ),  # empty text
-        (
-            pytest.raises(ValueError, match=r"xyxy must be a 2D np\.ndarray"),
+            Detections.empty(),
+            id="empty-text",
+        ),  # empty text -> graceful empty, consistent with other VLM parsers
+        pytest.param(
+            does_not_raise(),
             "random text",
             (100, 100),
             None,
-            None,
-        ),  # random text
+            Detections.empty(),
+            id="random-text",
+        ),  # random text -> graceful empty, consistent with other VLM parsers
         (
             does_not_raise(),
             "<|ref|>cat<|/ref|><|det|>[[100, 200, 300, 400]]<|/det|>",

@@ -476,6 +476,13 @@ def from_deepseek_vl_2(
             )
             class_name_list.append(current_class_name)
 
+    if not xyxy_list:
+        return (
+            np.empty((0, 4), dtype=np.float32),
+            np.empty((0,), dtype=int),
+            np.empty((0,), dtype=str),
+        )
+
     xyxy = np.array(xyxy_list, dtype=np.float32)
     class_name = np.array(class_name_list)
 
